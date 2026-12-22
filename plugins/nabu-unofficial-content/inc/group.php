@@ -290,7 +290,11 @@ function nabu_group_render_page() {
 	settings_fields( 'nabu_group' );
 	do_settings_sections( 'nabu_group' );
 	submit_button();
-	echo '</form></div>';
+	echo '</form>';
+	if ( function_exists( 'nabu_scaffold_render_box' ) ) {
+		nabu_scaffold_render_box();
+	}
+	echo '</div>';
 }
 
 /**

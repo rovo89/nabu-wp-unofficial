@@ -32,6 +32,11 @@ require_once __DIR__ . '/inc/featured-image-fields.php';
 require_once __DIR__ . '/inc/subtitle-field.php';
 require_once __DIR__ . '/inc/meta-description.php';
 
+if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+	require_once __DIR__ . '/inc/scaffold.php';
+	require_once __DIR__ . '/inc/scaffold-page.php';
+}
+
 /**
  * Build the rewrite rules of the events archive on the next request. Not in
  * this one: while the plugin is being activated, the theme's fallback of
