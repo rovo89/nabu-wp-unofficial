@@ -1,145 +1,133 @@
-# NABU Unofficial — WordPress-Block-Theme für NABU-Ortsgruppen
+# NABU Unofficial – WordPress für NABU-Gruppen
 
-Ein Block-Theme samt Begleit-Plugin für die Website einer lokalen
-NABU-Gruppe auf selbst gehostetem WordPress, im Stil des offiziellen
-NABU-Webauftritts: zweistufiger Kopfbereich mit Logoreiter, die offizielle
-Farbpalette, Source Sans 3 selbst gehostet, keine Aufrufe fremder Server,
-Termine als eigener Inhaltstyp, Bildnachweise am Bild.
+Ein WordPress-Theme mit passendem Plugin, das die Website einer
+NABU-Ortsgruppe so aussehen lässt, wie man es vom NABU kennt. Für Gruppen,
+die ihre Website selbst mit WordPress betreiben möchten statt mit dem
+Jimdo-Webbaukasten des NABU.
 
-**Inoffiziell.** Dieses Projekt ist nicht vom NABU herausgegeben oder
-freigegeben. Der NABU stellt Ortsgruppen einen Jimdo-Webbaukasten bereit; wer
-stattdessen selbst hosten will, findet hier eine Alternative. Das Logo der
-Gruppe ist nicht Teil dieses Repositories — es wird von NABU-Publishing
-freigegeben und von der Gruppe selbst hochgeladen.
+![Startseite einer Beispielgruppe mit Navigation, großem Bild und den nächsten Terminen](docs/images/startseite.jpg)
 
-Kein Elternthema, keine Build-Kette, kein `node_modules`: Was hier liegt, ist
-das, was auf den Server kommt.
+> **Inoffiziell:** Dieses Projekt wird nicht vom NABU herausgegeben und ist
+> nicht von ihm freigegeben.
 
-## Aufbau
+## Was Sie bekommen
 
-| Pfad | Inhalt |
+- **Das Aussehen:** Farben, Schrift und Seitenaufbau nach dem Vorbild von
+  nabu.de, auch auf dem Handy.
+- **Termine** mit Datum, Ort und Treffpunkt. Vergangene Termine können einen
+  Bericht bekommen.
+- **Alle wichtigen Seiten als Gerüst:** Startseite, Über uns, Aktuelles,
+  Termine, Aktivitäten, Mitmachen, Kontakt, Impressum und
+  Datenschutzerklärung.
+- **Gruppendaten an einer Stelle:** Anschrift, Kontakt, Spendenkonto und
+  Treffen tragen Sie einmal ein; sie erscheinen überall, wo sie gebraucht
+  werden.
+- **Neues vom NABU:** aktuelle Meldungen der NABU-Verbände.
+- **Datensparsam:** Schriften und Bilder kommen von Ihrer eigenen Website,
+  nicht von Google oder anderen Anbietern.
+
+![Terminübersicht mit Kacheln und Seitenspalte](docs/images/termine.jpg)
+
+## Was Sie brauchen
+
+- eine eigene WordPress-Website, **ab WordPress 6.9**, am besten frisch
+  installiert und auf „Deutsch (Sie)“ eingestellt
+- einen Zugang als Administrator*in
+- das **Logo Ihrer Gruppe**. Es liegt diesem Projekt nicht bei; Sie bekommen
+  es über NABU-Publishing im NABU-Netz. Bis dahin zeigt die Website einen
+  Platzhalter.
+
+Sie haben schon eine Website mit Inhalten? Machen Sie vorher eine Sicherung.
+Ihre Seiten und Beiträge bleiben erhalten, das Aussehen ändert sich komplett.
+
+## Installation
+
+1. Laden Sie auf der
+   [Download-Seite](https://github.com/rovo89/nabu-wp-unofficial/releases/latest)
+   unter „Assets“ diese beiden Dateien herunter und entpacken Sie sie nicht:
+   - `nabu-unofficial.zip` (das Theme)
+   - `nabu-unofficial-content.zip` (das Plugin)
+2. **Theme installieren:** *Design → Themes → Theme hinzufügen → Theme
+   hochladen*, `nabu-unofficial.zip` auswählen, installieren und aktivieren.
+3. **Plugin installieren:** *Plugins → Plugin hinzufügen → Plugin hochladen*,
+   `nabu-unofficial-content.zip` auswählen, installieren und aktivieren.
+4. **Seiten anlegen:** Oben im Backend erscheint jetzt ein Hinweis. Klicken
+   Sie dort auf **Seitengerüst anlegen**. Seiten, die es schon gibt, werden
+   dabei nicht verändert.
+
+   ![Hinweis im Backend mit dem Knopf „Seitengerüst anlegen“](docs/images/seitengeruest.jpg)
+
+   Hat Ihre Website schon eine feste Startseite, erscheint der Hinweis nicht.
+   Den Knopf finden Sie dann weiter unten auf der Seite
+   *Einstellungen → NABU Gruppe*.
+5. **Gruppendaten eintragen:** unter *Einstellungen → NABU Gruppe*.
+6. **Empfohlene Plugins installieren:** Dieselbe Seite listet unten drei
+   kostenlose Plugins auf. Sie sind für das Logo im SVG-Format, für Karten
+   bei Terminen und zum Sortieren der Seiten da.
+
+Fertig – Ihre Website steht. Jetzt fehlen noch Ihre Inhalte.
+
+## Bevor die Website online geht
+
+- [ ] **Logo** hochgeladen. Solange es fehlt, führt ein Hinweis im Backend zur
+      richtigen Stelle.
+- [ ] **Website-Icon** gesetzt, unter *Einstellungen → Allgemein*: ein
+      quadratisches Bild mit mindestens 512 × 512 Pixeln und etwas Rand.
+- [ ] **Platzhalter ersetzt:** eigene Texte und Bilder auf allen Seiten, der
+      Vorstand auf *Über uns*.
+- [ ] **Bildrechte geklärt:** Fotos aus der NABU-Medienbibliothek oder von
+      Mitgliedern verwenden, nicht einfach von nabu.de kopieren.
+- [ ] **Impressum und Datenschutzerklärung** vervollständigt. Stellen in
+      [eckigen Klammern] müssen Sie ausfüllen. Die Texte sind Vorlagen und
+      keine Rechtsberatung; lassen Sie sie prüfen.
+- [ ] **Für Suchmaschinen sichtbar:** Unter *Einstellungen → Lesen* ist
+      „Suchmaschinen davon abraten, diese Website zu indexieren“ **nicht**
+      angehakt.
+
+Wie Sie Termine, Meldungen und Bilder pflegen, steht in der
+**[Anleitung für die Redaktion](docs/redaktion.md)**.
+
+## Aktualisieren
+
+Neue Versionen erscheinen im Backend unter *Dashboard → Aktualisierungen*, wie
+bei anderen Themes und Plugins auch. Ihre Inhalte und Einstellungen bleiben
+beim Aktualisieren erhalten.
+
+Am bequemsten ist es, wenn WordPress das selbst übernimmt. Schalten Sie dafür
+einmal **Automatische Aktualisierungen aktivieren** ein:
+
+- für das Plugin unter *Plugins* in der Zeile „NABU Unofficial: Inhalte“
+- für das Theme unter *Design → Themes*, nach einem Klick auf „NABU
+  Unofficial“
+
+[Was sich geändert hat](https://github.com/rovo89/nabu-wp-unofficial/releases),
+steht auf GitHub. Von dort holt Ihre Website auch die neuen Versionen. Dabei
+werden keine Daten Ihrer Besucher*innen übertragen.
+
+## Wenn etwas nicht klappt
+
+- **„Dem Theme fehlt das Stylesheet“ oder eine ähnliche Meldung beim
+  Hochladen:** Vermutlich ist es das ZIP des ganzen Projekts („Source code“).
+  Nehmen Sie die beiden Dateien aus Schritt 1.
+- **Die Startseite geht, alle anderen Seiten melden „Nicht gefunden“:** Öffnen
+  Sie *Einstellungen → Permalinks* und klicken Sie einmal auf *Änderungen
+  speichern*.
+- **Etwas anderes:** Beschreiben Sie das Problem gern
+  [auf GitHub](https://github.com/rovo89/nabu-wp-unofficial/issues) (dafür
+  ist ein kostenloses Konto nötig).
+
+## Mehr dazu
+
+| | |
 |---|---|
-| `themes/nabu-unofficial/` | Das Theme: `theme.json`, Templates und Template-Teile, Vorlagen (Patterns), Stylesheet, zwei kleine Skripte und die eigenen Blöcke (`inc/`). |
-| `plugins/nabu-unofficial-content/` | Das Plugin: Inhaltstyp Termin (`nabu_event`) mit Berichten, Zusatzfelder (Termindetails, Bildnachweis, Einstellungen zum Beitragsbild, Unterüberschrift), die Gruppen-Einstellungen und der Abruf der Verbandsmeldungen. Getrennt vom Theme, damit die Inhalte einen Theme-Wechsel überleben. |
-| `scripts/scaffold.php` | Seitengerüst für jede Installation, auch Produktion: Seiten, Startseite, Terminseite, Rechtsseiten, Grundeinstellungen. Legt nur an, was fehlt; bestehende Seiten und Einstellungen bleiben, wie sie sind. Nur eine mitgegebene `group.json` überschreibt Gruppendaten, Titel und Untertitel. |
-| `scripts/demo-content.php` | Testinhalte für die lokale Instanz: Aktivitäten, Schutzgebiete, Termine, Meldungen, Bilder. Ruft `scaffold.php` auf. |
-| `scripts/setup.sh`, `teardown.sh` | Lokale Testinstanz aufsetzen und entfernen. |
-| `scripts/staging-refresh.sh`, `deploy.sh` | Kopie von Produktion holen; Git-Stand auf den Server bringen. |
-| `scripts/export-content.php`, `import-content.php` | Von Hand angelegte Inhalte samt Bildern zwischen Instanzen übertragen. |
-| `scripts/fetch-sample-data.py`, `placeholder-images.py` | Echte Beispieltexte von einer Jimdo-Seite holen (nur Testmaterial); Platzhalterbilder erzeugen. |
-| `docker-compose.yml`, `.env.example` | Zwei lokale Instanzen, siehe unten. |
-| `docs/redaktion.md` | Anleitung für die Redaktion. |
-
-Code und Kommentare sind Englisch, alles Sichtbare — Oberfläche, Adressen wie
-`/termine/`, Dokumentation für die Redaktion — ist Deutsch.
-
-## Gruppendaten
-
-Alles, was eine Gruppe von der nächsten unterscheidet, steht in
-*Einstellungen → NABU Gruppe*: Name, Anschrift, Kontakt, Landesverband,
-Vereinsregister, Spendenkonto, Treffen, soziale Netzwerke, die VW-Nummer
-für das Beitrittsformular und die Adresse der Terminübersicht. Kopf- und
-Fußbereich, Kontaktblock und Rechtsseiten lesen diese Werte über die
-Block-Bindings-Quelle `nabu/group`; in den Theme-Dateien steht kein Ortsname
-und keine Anschrift.
-
-Für das erste Aufsetzen: `scripts/group.example.json` nach
-`scripts/group.json` kopieren, ausfüllen, `scaffold.php` ausführen. Die
-Werte lassen sich danach jederzeit im Backend ändern; ein weiterer Lauf mit
-`group.json` schriebe sie wieder zurück.
-
-## Lokale Instanzen
-
-```bash
-cp .env.example .env
-NABU_INSTANCE=clean ./scripts/setup.sh    # ~2 Minuten beim ersten Mal
-```
-
-Zwei Instanzen teilen sich `docker-compose.yml` und unterscheiden sich nur
-in Projektname und Port (`.env`):
-
-| | Port | Inhalt |
-|---|---|---|
-| **clean** | 8091, im Netz erreichbar | Aus dem Repo erzeugt (`NABU_INSTANCE=clean ./scripts/setup.sh`), mit Demo-Inhalten und `admin`/`admin`; zeigt genau den Git-Stand |
-| **staging** (Standard) | 8090, nur `127.0.0.1` | Kopie von Produktion (`./scripts/staging-refresh.sh`), um Änderungen gegen echte Inhalte zu prüfen |
-
-Beide mounten dieselben Theme- und Plugin-Verzeichnisse — eine Codeänderung
-ist sofort in beiden sichtbar. `setup.sh` und `teardown.sh` lassen staging
-ohne `NABU_FORCE=1` in Ruhe. Beide Instanzen laufen auf derselben
-WordPress- und PHP-Version wie Produktion (Image-Tag in
-`docker-compose.yml`); nach einem neuen Tag bringt `wp core update`
-bestehende Instanzen nach.
-
-`setup.sh` holt drei Plugins von wordpress.org: **Nested Pages** (Seitenbaum
-zum Ziehen, `NABU_PAGE_TREE=0` lässt es weg), **Embed Privacy**
-(Zwei-Klick-Freigabe für Karten und Videos, `NABU_EMBEDS=0`) und **Safe SVG**
-(SVG-Logo in der Mediathek, `NABU_SVG=0`).
-
-Die Testinstanz wird mit echten Inhalten einer NABU-Gruppe gefüllt
-(`scripts/fetch-sample-data.py`, Ergebnis in `scripts/sample-data/`, nicht im
-Git). **Diese Inhalte dürfen nicht online gehen** — Texte und Fotos gehören
-der Quellgruppe. Ohne sie bleiben generierte Platzhalter stehen.
-
-## Produktion
-
-Vorausgesetzt sind SSH-Zugang und wp-cli auf dem Server. Theme und Plugin
-kommen als Kopie aus Git; WordPress selbst und die drei Plugins aktualisieren
-sich automatisch.
-
-Einmalig, nach der WordPress-Installation beim Hoster:
-
-1. In `.env` die Werte `NABU_PROD_*` eintragen und `./scripts/deploy.sh`
-   ausführen. Das Skript legt das Repository neben den Dokumentenstamm,
-   kopiert Theme und Plugin nach `wp-content` und aktiviert beide.
-2. Auf dem Server Sprache und Plugins einrichten, Deutsch (Sie) wie die
-   Texte des Themes:
-   `wp language core install de_DE_formal --activate`,
-   `wp plugin install wp-nested-pages embed-privacy safe-svg --activate`,
-   `wp plugin auto-updates enable wp-nested-pages embed-privacy safe-svg` und
-   `wp language plugin install embed-privacy de_DE_formal`.
-3. `scripts/group.example.json` als `group.json` auf den Server kopieren,
-   außerhalb des Repositorys (das `deploy.sh` bei jedem Lauf ersetzt), etwa
-   nach `/nabu-config/group.json`, ausfüllen und
-   `wp eval-file <repository>/scripts/scaffold.php /nabu-config/group.json`
-   ausführen.
-4. Im Backend unter *Einstellungen → Permalinks* einmal speichern: Erst dann
-   schreibt WordPress auf Apache die `.htaccess`, ohne die jede Unterseite
-   mit 404 antwortet.
-
-Danach bringt `./scripts/deploy.sh` jeden weiteren Stand auf den Server
-(`./scripts/deploy.sh v1.1.0` einen Tag, `--dry-run` zeigt nur, was käme);
-Inhalte, Uploads und `wp-config.php` bleiben unberührt.
-`./scripts/staging-refresh.sh` holt Datenbank und Uploads in die lokale
-staging-Instanz, ohne auf dem Server etwas zu ändern.
-
-Templates und Template-Teile, die im Site-Editor gespeichert wurden, liegen
-danach als Kopie in der Datenbank und bekommen keine Änderungen aus dem
-Theme mehr — bis jemand dort die Anpassungen zurücksetzt.
-
-## Vor dem Livegang
-
-1. **Gruppendaten** unter *Einstellungen → NABU Gruppe* prüfen.
-2. **Logo** hochladen (SVG von NABU-Publishing), über den Link im Hinweis,
-   den das Backend zeigt, solange keins gesetzt ist; bis dahin steht auf der
-   Website ein Platzhalter. Das Website-Icon steht unter *Einstellungen →
-   Allgemein*; ohne eins zeigt das Theme das NABU-Favicon in 32 px. Google
-   möchte mindestens 48 px und zeigt das Icon rund beschnitten, daher
-   besser ein quadratisches Bild ab 512 px mit Rand hochladen. Liegt im
-   Dokumentenverzeichnis eine `favicon.ico` des Hosters, muss sie weg —
-   Suchmaschinen fragen diese Adresse ab und übernehmen sonst deren Icon.
-3. **Alle Bilder und Beispieltexte** ersetzen. Echte Fotos kommen aus der
-   NABU-Medienbibliothek oder von Mitgliedern — nicht von nabu.de.
-4. **Impressum und Datenschutzerklärung**: Die Gerüste lesen Anschrift und
-   Kontakt aus den Gruppendaten; die Stellen in eckigen Klammern hängen vom
-   Hoster ab. Juristisch prüfen lassen.
-5. **Vorstand** auf *Über uns* und in den Gruppendaten (*Vertreten durch*).
-6. Unter *Einstellungen → Lesen* prüfen, dass Suchmaschinen die Website
-   indexieren dürfen.
+| [Anleitung für die Redaktion](docs/redaktion.md) | Termine, Meldungen, Seiten und Bilder pflegen |
+| [Installation mit SSH](docs/server.md) | für Technikaffine: über die Kommandozeile einrichten und aktualisieren |
+| [Entwicklung](docs/entwicklung.md) | am Theme oder Plugin mitarbeiten |
 
 ## Lizenz
 
-GPL-2.0-or-later, Wortlaut in `LICENSE`. Die Pfeilglyphen stammen aus Font
-Awesome, die Schrift ist Source Sans 3 von Adobe; beide stehen unter der SIL
-Open Font License (`themes/nabu-unofficial/assets/fonts/LICENSE-*.txt`). Die
-NABU-Wort-Bild-Marke und die Farbwerte sind Eigentum des NABU; das Theme
-verwendet die Farben, bringt aber kein Logo mit.
+[GPL-2.0-or-later](LICENSE): Sie dürfen Theme und Plugin kostenlos nutzen,
+verändern und weitergeben. Die Schrift Source Sans 3 (Adobe) und die
+Pfeilsymbole aus Font Awesome stehen unter der SIL Open Font License. Logo
+und Farbwerte des NABU gehören dem NABU; das Theme verwendet die Farben,
+bringt aber kein Logo mit.
