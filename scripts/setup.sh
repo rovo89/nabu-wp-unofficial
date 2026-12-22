@@ -56,7 +56,7 @@ wp site switch-language de_DE_formal || true
 
 echo "==> Theme and plugin"
 wp theme activate nabu-unofficial
-wp plugin activate nabu-unofficial-content
+wp plugin activate nabu-unofficial-plugin
 
 # Third-party plugins from wordpress.org, optional for the theme but meant to
 # be there:

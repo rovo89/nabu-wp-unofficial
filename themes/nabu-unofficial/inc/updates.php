@@ -50,7 +50,7 @@ function nabu_theme_check_update( $update, $theme_data, $stylesheet ) {
 		'theme'        => $stylesheet,
 		'version'      => $release['version'],
 		'url'          => admin_url( 'admin-post.php?action=nabu_theme_release' ),
-		'package'      => NABU_THEME_REPOSITORY . '/releases/download/v' . $release['version'] . '/nabu-unofficial.zip',
+		'package'      => NABU_THEME_REPOSITORY . '/releases/download/v' . $release['version'] . '/nabu-unofficial-theme.zip',
 		'requires'     => $release['requires'] ?? '',
 		'tested'       => $release['tested'] ?? '',
 		'requires_php' => $release['requires_php'] ?? '',

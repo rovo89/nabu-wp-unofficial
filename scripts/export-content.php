@@ -15,7 +15,7 @@
  * by a core/image block — each with alt text, caption title and credit.
  * Attachment IDs and URLs in the content are replaced on import.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {

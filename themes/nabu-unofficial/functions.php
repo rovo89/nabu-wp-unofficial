@@ -3,8 +3,8 @@
  * NABU Unofficial — theme functions.
  *
  * The theme carries the presentation. The event post type, the extra fields
- * and the group settings live in the companion plugin "NABU Unofficial:
- * Inhalte", so they survive a theme switch; without it the theme still
+ * and the group settings live in the companion plugin of the same name
+ * (nabu-unofficial-plugin), so they survive a theme switch; without it the theme still
  * renders, with less to show.
  *
  * @package nabu-unofficial

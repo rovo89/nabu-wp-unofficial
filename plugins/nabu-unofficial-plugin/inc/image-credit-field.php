@@ -6,7 +6,7 @@
  * credit is stored on the file, not the post, so it travels with the image
  * wherever it is used; the theme prints it.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -42,10 +42,10 @@ add_action( 'init', 'nabu_image_credit_register_meta' );
  */
 function nabu_image_credit_field( $form_fields, $post ) {
 	$form_fields['nabu_image_credit'] = array(
-		'label' => __( 'Bildnachweis', 'nabu-unofficial-content' ),
+		'label' => __( 'Bildnachweis', 'nabu-unofficial-plugin' ),
 		'input' => 'text',
 		'value' => get_post_meta( $post->ID, '_nabu_image_credit', true ),
-		'helps' => __( 'Zum Beispiel „Foto: NABU/F. Mustermann“. Erscheint automatisch an der Bildunterschrift.', 'nabu-unofficial-content' ),
+		'helps' => __( 'Zum Beispiel „Foto: NABU/F. Mustermann“. Erscheint automatisch an der Bildunterschrift.', 'nabu-unofficial-plugin' ),
 	);
 	return $form_fields;
 }
@@ -89,10 +89,10 @@ function nabu_image_credit_notice( $form_fields, $post ) {
 	$missing = array();
 
 	if ( '' === trim( (string) get_post_meta( $post->ID, '_wp_attachment_image_alt', true ) ) ) {
-		$missing[] = __( 'Alternativtext', 'nabu-unofficial-content' );
+		$missing[] = __( 'Alternativtext', 'nabu-unofficial-plugin' );
 	}
 	if ( '' === trim( (string) get_post_meta( $post->ID, '_nabu_image_credit', true ) ) ) {
-		$missing[] = __( 'Bildnachweis', 'nabu-unofficial-content' );
+		$missing[] = __( 'Bildnachweis', 'nabu-unofficial-plugin' );
 	}
 
 	if ( $missing ) {
@@ -101,7 +101,7 @@ function nabu_image_credit_notice( $form_fields, $post ) {
 			'input' => 'html',
 			'html'  => '<p style="color:#8b1319;margin:0">' . sprintf(
 				/* translators: %s: list of missing items. */
-				esc_html__( 'Es fehlt noch: %s', 'nabu-unofficial-content' ),
+				esc_html__( 'Es fehlt noch: %s', 'nabu-unofficial-plugin' ),
 				esc_html( implode( ', ', $missing ) )
 			) . '</p>',
 		);

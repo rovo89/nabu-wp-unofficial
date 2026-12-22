@@ -71,7 +71,7 @@ services:
     volumes:
       - wp-data:/var/www/html
       - ./themes/nabu-unofficial:/var/www/html/wp-content/themes/nabu-unofficial
-      - ./plugins/nabu-unofficial-content:/var/www/html/wp-content/plugins/nabu-unofficial-content
+      - ./plugins/nabu-unofficial-plugin:/var/www/html/wp-content/plugins/nabu-unofficial-plugin
 
   cli:
     image: wordpress:cli-php8.5
@@ -88,7 +88,7 @@ services:
     volumes:
       - wp-data:/var/www/html
       - ./themes/nabu-unofficial:/var/www/html/wp-content/themes/nabu-unofficial
-      - ./plugins/nabu-unofficial-content:/var/www/html/wp-content/plugins/nabu-unofficial-content
+      - ./plugins/nabu-unofficial-plugin:/var/www/html/wp-content/plugins/nabu-unofficial-plugin
       - ./scripts:/scripts:ro
       - ./content-export:/content-export
     entrypoint: ["wp"]

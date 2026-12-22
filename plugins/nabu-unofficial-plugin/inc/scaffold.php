@@ -14,7 +14,7 @@
  * settings, and their site_title and site_tagline the site's title and
  * tagline.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

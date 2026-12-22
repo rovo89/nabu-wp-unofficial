@@ -19,7 +19,7 @@
  *
  * An SEO plugin writes its own; then this stays silent.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

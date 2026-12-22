@@ -25,8 +25,8 @@
 				image,
 				el( wp.components.CheckboxControl, {
 					__nextHasNoMarginBottom: true,
-					label: __( 'Über dem Text zeigen', 'nabu-unofficial-content' ),
-					help: __( 'In den Kacheln erscheint das Bild immer. Abschalten, wenn es auch im Text steht, etwa in einer Galerie.', 'nabu-unofficial-content' ),
+					label: __( 'Über dem Text zeigen', 'nabu-unofficial-plugin' ),
+					help: __( 'In den Kacheln erscheint das Bild immer. Abschalten, wenn es auch im Text steht, etwa in einer Galerie.', 'nabu-unofficial-plugin' ),
 					checked: ! meta._nabu_image_hidden,
 					onChange: function ( checked ) {
 						editPost( { meta: { _nabu_image_hidden: ! checked } } );
@@ -34,8 +34,8 @@
 				} ),
 				el( wp.components.FocalPointPicker, {
 					__nextHasNoMarginBottom: true,
-					label: __( 'Bildausschnitt', 'nabu-unofficial-content' ),
-					help: __( 'Wo das Bild beschnitten wird, in den Kacheln und über dem Text, bleibt dieser Punkt zu sehen.', 'nabu-unofficial-content' ),
+					label: __( 'Bildausschnitt', 'nabu-unofficial-plugin' ),
+					help: __( 'Wo das Bild beschnitten wird, in den Kacheln und über dem Text, bleibt dieser Punkt zu sehen.', 'nabu-unofficial-plugin' ),
 					url: props.media.source_url,
 					value: value,
 					onChange: function ( point ) {

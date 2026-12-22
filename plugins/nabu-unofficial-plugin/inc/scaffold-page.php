@@ -4,7 +4,7 @@
  * button that runs nabu_scaffold_run(), a notice on a site that has none
  * yet, and the plugins the theme is meant to run with.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -124,7 +124,7 @@ function nabu_scaffold_render_box() {
  */
 function nabu_scaffold_handle_request() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'Sie haben keine Berechtigung für diese Aktion.', 'nabu-unofficial-content' ), 403 );
+		wp_die( esc_html__( 'Sie haben keine Berechtigung für diese Aktion.', 'nabu-unofficial-plugin' ), 403 );
 	}
 	check_admin_referer( 'nabu_scaffold' );
 

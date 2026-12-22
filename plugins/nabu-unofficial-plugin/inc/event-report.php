@@ -9,7 +9,7 @@
  * the event page, which shows the report above the announcement (the theme
  * takes care of that part).
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -135,7 +135,7 @@ function nabu_report_map() {
 function nabu_report_meta_boxes() {
 	add_meta_box(
 		'nabu-report-event',
-		__( 'Bericht zu Termin', 'nabu-unofficial-content' ),
+		__( 'Bericht zu Termin', 'nabu-unofficial-plugin' ),
 		'nabu_report_meta_box_render',
 		'post',
 		'side',
@@ -144,7 +144,7 @@ function nabu_report_meta_boxes() {
 	);
 	add_meta_box(
 		'nabu-event-report',
-		__( 'Bericht', 'nabu-unofficial-content' ),
+		__( 'Bericht', 'nabu-unofficial-plugin' ),
 		'nabu_event_report_box_render',
 		'nabu_event',
 		'side',
@@ -181,8 +181,8 @@ function nabu_report_meta_box_render( $post ) {
 		)
 	);
 
-	echo '<p style="margin-top:0"><select name="nabu_report_event" id="nabu-report-event-select" aria-label="' . esc_attr__( 'Termin', 'nabu-unofficial-content' ) . '" style="width:100%;max-width:100%;box-sizing:border-box">';
-	printf( '<option value="0">%s</option>', esc_html__( '— kein Termin —', 'nabu-unofficial-content' ) );
+	echo '<p style="margin-top:0"><select name="nabu_report_event" id="nabu-report-event-select" aria-label="' . esc_attr__( 'Termin', 'nabu-unofficial-plugin' ) . '" style="width:100%;max-width:100%;box-sizing:border-box">';
+	printf( '<option value="0">%s</option>', esc_html__( '— kein Termin —', 'nabu-unofficial-plugin' ) );
 	foreach ( $events as $event ) {
 		$ts = nabu_event_timestamp( (string) get_post_meta( $event->ID, '_nabu_event_start', true ) );
 		printf(
@@ -196,7 +196,7 @@ function nabu_report_meta_box_render( $post ) {
 
 	printf(
 		'<p class="description">%s</p>',
-		esc_html__( 'Ist dieser Beitrag ein Bericht über einen Termin? Dann erscheint er auf der Seite des Termins über der Ankündigung, und alle Links führen dorthin.', 'nabu-unofficial-content' )
+		esc_html__( 'Ist dieser Beitrag ein Bericht über einen Termin? Dann erscheint er auf der Seite des Termins über der Ankündigung, und alle Links führen dorthin.', 'nabu-unofficial-plugin' )
 	);
 }
 
@@ -275,7 +275,7 @@ function nabu_event_report_box_render( $post ) {
 			printf(
 				'<li><a href="%1$s">%2$s</a>%3$s</li>',
 				esc_url( (string) get_edit_post_link( $report->ID ) ),
-				esc_html( get_the_title( $report ) ?: __( '(ohne Titel)', 'nabu-unofficial-content' ) ),
+				esc_html( get_the_title( $report ) ?: __( '(ohne Titel)', 'nabu-unofficial-plugin' ) ),
 				esc_html( $status )
 			);
 		}
@@ -283,7 +283,7 @@ function nabu_event_report_box_render( $post ) {
 	} else {
 		printf(
 			'<p style="margin-top:0">%s</p>',
-			esc_html__( 'Nach dem Termin einfach einen normalen Beitrag schreiben und dort rechts „Bericht zu Termin“ auswählen. Der Bericht erscheint dann hier auf der Terminseite über der Ankündigung.', 'nabu-unofficial-content' )
+			esc_html__( 'Nach dem Termin einfach einen normalen Beitrag schreiben und dort rechts „Bericht zu Termin“ auswählen. Der Bericht erscheint dann hier auf der Terminseite über der Ankündigung.', 'nabu-unofficial-plugin' )
 		);
 	}
 
@@ -291,7 +291,7 @@ function nabu_event_report_box_render( $post ) {
 		printf(
 			'<p><a class="button" href="%1$s">%2$s</a></p>',
 			esc_url( admin_url( 'post-new.php?nabu_report_for=' . (int) $post->ID ) ),
-			esc_html__( 'Bericht zu diesem Termin schreiben', 'nabu-unofficial-content' )
+			esc_html__( 'Bericht zu diesem Termin schreiben', 'nabu-unofficial-plugin' )
 		);
 	}
 }

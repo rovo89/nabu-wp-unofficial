@@ -37,7 +37,7 @@ function nabu_render_events( $attributes ) {
 
 	if ( ! post_type_exists( 'nabu_event' ) ) {
 		return nabu_events_notice(
-			__( 'Das Plugin „NABU Unofficial: Inhalte“ ist nicht aktiv – ohne den Inhaltstyp „Termin“ kann hier nichts angezeigt werden.', 'nabu-unofficial' )
+			__( 'Das Plugin „NABU Unofficial“ ist nicht aktiv – ohne den Inhaltstyp „Termin“ kann hier nichts angezeigt werden.', 'nabu-unofficial' )
 		);
 	}
 

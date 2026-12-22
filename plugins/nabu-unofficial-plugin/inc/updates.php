@@ -8,14 +8,14 @@
  * The theme looks for its own updates (inc/updates.php there), so that each
  * gets them while the other is inactive.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const NABU_CONTENT_REPOSITORY = 'https://github.com/rovo89/nabu-wp-unofficial';
+const NABU_PLUGIN_REPOSITORY = 'https://github.com/rovo89/nabu-wp-unofficial';
 
 /**
  * The latest release, from the update.json that .github/workflows/release.yml
@@ -24,8 +24,8 @@ const NABU_CONTENT_REPOSITORY = 'https://github.com/rovo89/nabu-wp-unofficial';
  *
  * @return array|false version, requires, tested and requires_php.
  */
-function nabu_content_latest_release() {
-	$response = wp_safe_remote_get( NABU_CONTENT_REPOSITORY . '/releases/latest/download/update.json', array( 'timeout' => 10 ) );
+function nabu_plugin_latest_release() {
+	$response = wp_safe_remote_get( NABU_PLUGIN_REPOSITORY . '/releases/latest/download/update.json', array( 'timeout' => 10 ) );
 	if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
 		return false;
 	}
@@ -46,12 +46,12 @@ function nabu_content_latest_release() {
  * @param array       $plugin_data Plugin headers.
  * @return array|false
  */
-function nabu_content_check_update( $update, $plugin_data ) {
-	if ( NABU_CONTENT_REPOSITORY !== $plugin_data['UpdateURI'] ) {
+function nabu_plugin_check_update( $update, $plugin_data ) {
+	if ( NABU_PLUGIN_REPOSITORY !== $plugin_data['UpdateURI'] ) {
 		return $update;
 	}
 
-	$release = nabu_content_latest_release();
+	$release = nabu_plugin_latest_release();
 	if ( ! $release ) {
 		return $update;
 	}
@@ -65,16 +65,16 @@ function nabu_content_check_update( $update, $plugin_data ) {
 	}
 
 	return array(
-		'slug'         => 'nabu-unofficial-content',
+		'slug'         => 'nabu-unofficial-plugin',
 		'version'      => $release['version'],
-		'url'          => NABU_CONTENT_REPOSITORY,
-		'package'      => NABU_CONTENT_REPOSITORY . '/releases/download/v' . $release['version'] . '/nabu-unofficial-content.zip',
+		'url'          => NABU_PLUGIN_REPOSITORY,
+		'package'      => NABU_PLUGIN_REPOSITORY . '/releases/download/v' . $release['version'] . '/nabu-unofficial-plugin.zip',
 		'requires'     => $release['requires'] ?? '',
 		'tested'       => $tested,
 		'requires_php' => $release['requires_php'] ?? '',
 	);
 }
-add_filter( 'update_plugins_github.com', 'nabu_content_check_update', 10, 2 );
+add_filter( 'update_plugins_github.com', 'nabu_plugin_check_update', 10, 2 );
 
 /**
  * Fill the details window, which would otherwise look the plugin up on
@@ -85,13 +85,13 @@ add_filter( 'update_plugins_github.com', 'nabu_content_check_update', 10, 2 );
  * @param object             $args   Request, with the slug.
  * @return false|object|array
  */
-function nabu_content_plugin_information( $result, $action, $args ) {
-	if ( 'plugin_information' !== $action || 'nabu-unofficial-content' !== ( $args->slug ?? '' ) ) {
+function nabu_plugin_information( $result, $action, $args ) {
+	if ( 'plugin_information' !== $action || 'nabu-unofficial-plugin' !== ( $args->slug ?? '' ) ) {
 		return $result;
 	}
 
 	$plugin  = get_file_data(
-		dirname( __DIR__ ) . '/nabu-unofficial-content.php',
+		dirname( __DIR__ ) . '/nabu-unofficial-plugin.php',
 		array(
 			'name'        => 'Plugin Name',
 			'version'     => 'Version',
@@ -100,22 +100,22 @@ function nabu_content_plugin_information( $result, $action, $args ) {
 		)
 	);
 	$updates = get_site_transient( 'update_plugins' );
-	$update  = $updates->response['nabu-unofficial-content/nabu-unofficial-content.php'] ?? null;
+	$update  = $updates->response['nabu-unofficial-plugin/nabu-unofficial-plugin.php'] ?? null;
 
 	return (object) array(
 		'name'          => $plugin['name'],
-		'slug'          => 'nabu-unofficial-content',
+		'slug'          => 'nabu-unofficial-plugin',
 		'version'       => $update ? $update->new_version : $plugin['version'],
 		'author'        => esc_html( $plugin['author'] ),
-		'homepage'      => NABU_CONTENT_REPOSITORY,
+		'homepage'      => NABU_PLUGIN_REPOSITORY,
 		'download_link' => $update ? $update->package : '',
 		'requires'      => $update->requires ?? '',
 		'tested'        => $update->tested ?? '',
 		'requires_php'  => $update->requires_php ?? '',
 		'sections'      => array(
 			'description' => '<p>' . esc_html( $plugin['description'] ) . '</p>',
-			'changelog'   => '<p><a href="' . esc_url( NABU_CONTENT_REPOSITORY . '/releases' ) . '">Was sich geändert hat, steht auf GitHub.</a></p>',
+			'changelog'   => '<p><a href="' . esc_url( NABU_PLUGIN_REPOSITORY . '/releases' ) . '">Was sich geändert hat, steht auf GitHub.</a></p>',
 		),
 	);
 }
-add_filter( 'plugins_api', 'nabu_content_plugin_information', 10, 3 );
+add_filter( 'plugins_api', 'nabu_plugin_information', 10, 3 );

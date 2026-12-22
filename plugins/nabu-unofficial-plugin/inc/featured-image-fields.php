@@ -8,7 +8,7 @@
  * The point is stored together with the image it belongs to, so a new
  * featured image starts from the centre again. The theme applies both.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

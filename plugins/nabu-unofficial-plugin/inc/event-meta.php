@@ -8,7 +8,7 @@
  * Dates are stored as "Y-m-d H:i" in site-local time, which MySQL sorts and
  * compares correctly as strings.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,40 +23,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 function nabu_event_fields() {
 	return array(
 		'start'         => array(
-			'label' => __( 'Beginn', 'nabu-unofficial-content' ),
+			'label' => __( 'Beginn', 'nabu-unofficial-plugin' ),
 			'type'  => 'datetime',
-			'help'  => __( 'Datum ist Pflicht – ohne Datum erscheint der Termin nirgends. Uhrzeit leer lassen, wenn sie noch nicht feststeht oder der Termin den ganzen Tag dauert.', 'nabu-unofficial-content' ),
+			'help'  => __( 'Datum ist Pflicht – ohne Datum erscheint der Termin nirgends. Uhrzeit leer lassen, wenn sie noch nicht feststeht oder der Termin den ganzen Tag dauert.', 'nabu-unofficial-plugin' ),
 		),
 		'end'           => array(
-			'label' => __( 'Ende (optional)', 'nabu-unofficial-content' ),
+			'label' => __( 'Ende (optional)', 'nabu-unofficial-plugin' ),
 			'type'  => 'datetime',
 		),
 		'all_day'       => array(
-			'label' => __( 'Keine Uhrzeit anzeigen', 'nabu-unofficial-content' ),
+			'label' => __( 'Keine Uhrzeit anzeigen', 'nabu-unofficial-plugin' ),
 			'type'  => 'checkbox',
-			'help'  => __( 'Für ganztägige Termine oder wenn die Uhrzeit noch nicht feststeht. Wird von selbst gesetzt, solange beim Beginn keine Uhrzeit steht.', 'nabu-unofficial-content' ),
+			'help'  => __( 'Für ganztägige Termine oder wenn die Uhrzeit noch nicht feststeht. Wird von selbst gesetzt, solange beim Beginn keine Uhrzeit steht.', 'nabu-unofficial-plugin' ),
 		),
 		'location'      => array(
-			'label' => __( 'Ort', 'nabu-unofficial-content' ),
+			'label' => __( 'Ort', 'nabu-unofficial-plugin' ),
 			'type'  => 'text',
-			'help'  => __( 'Zum Beispiel „Streuobstwiese am Ortsrand“.', 'nabu-unofficial-content' ),
+			'help'  => __( 'Zum Beispiel „Streuobstwiese am Ortsrand“.', 'nabu-unofficial-plugin' ),
 		),
 		'address'       => array(
-			'label' => __( 'Anschrift (optional)', 'nabu-unofficial-content' ),
+			'label' => __( 'Anschrift (optional)', 'nabu-unofficial-plugin' ),
 			'type'  => 'text',
 		),
 		'meeting_point' => array(
-			'label' => __( 'Treffpunkt', 'nabu-unofficial-content' ),
+			'label' => __( 'Treffpunkt', 'nabu-unofficial-plugin' ),
 			'type'  => 'text',
-			'help'  => __( 'Wo genau man sich trifft, wenn das nicht der Ort selbst ist.', 'nabu-unofficial-content' ),
+			'help'  => __( 'Wo genau man sich trifft, wenn das nicht der Ort selbst ist.', 'nabu-unofficial-plugin' ),
 		),
 		'map'           => array(
-			'label' => __( 'Kartenposition (optional)', 'nabu-unofficial-content' ),
+			'label' => __( 'Kartenposition (optional)', 'nabu-unofficial-plugin' ),
 			'type'  => 'text',
-			'help'  => __( 'Leer: Die Karte zeigt die Anschrift. Für Treffpunkte ohne Anschrift, etwa im Wald, Koordinaten eintragen („51.1657, 10.4515“) oder einen Link aus Google Maps bzw. OpenStreetMap einfügen – die Koordinaten werden daraus übernommen.', 'nabu-unofficial-content' ),
+			'help'  => __( 'Leer: Die Karte zeigt die Anschrift. Für Treffpunkte ohne Anschrift, etwa im Wald, Koordinaten eintragen („51.1657, 10.4515“) oder einen Link aus Google Maps bzw. OpenStreetMap einfügen – die Koordinaten werden daraus übernommen.', 'nabu-unofficial-plugin' ),
 		),
 		'link'          => array(
-			'label' => __( 'Weiterführender Link (optional)', 'nabu-unofficial-content' ),
+			'label' => __( 'Weiterführender Link (optional)', 'nabu-unofficial-plugin' ),
 			'type'  => 'url',
 		),
 	);
@@ -101,7 +101,7 @@ add_action( 'init', 'nabu_event_register_meta' );
 function nabu_event_meta_box() {
 	add_meta_box(
 		'nabu-event-details',
-		__( 'Termindetails', 'nabu-unofficial-content' ),
+		__( 'Termindetails', 'nabu-unofficial-plugin' ),
 		'nabu_event_meta_box_render',
 		'nabu_event',
 		'side',
@@ -123,7 +123,7 @@ function nabu_event_meta_box_render( $post ) {
 	if ( 'auto-draft' !== $post->post_status && '' === (string) get_post_meta( $post->ID, '_nabu_event_start', true ) ) {
 		printf(
 			'<div class="notice notice-error inline" style="margin:0 0 1rem"><p><strong>%s</strong></p></div>',
-			esc_html__( 'Beginn fehlt: Ohne Datum erscheint dieser Termin nicht auf der Website. Bitte das Datum eintragen und speichern.', 'nabu-unofficial-content' )
+			esc_html__( 'Beginn fehlt: Ohne Datum erscheint dieser Termin nicht auf der Website. Bitte das Datum eintragen und speichern.', 'nabu-unofficial-plugin' )
 		);
 	}
 
@@ -163,8 +163,8 @@ function nabu_event_meta_box_render( $post ) {
 				esc_attr( $time ),
 				'start' === $key ? ' required' : '',
 				/* translators: %s: field label. */
-				esc_html( sprintf( __( '%s: Uhrzeit', 'nabu-unofficial-content' ), $field['label'] ) ),
-				esc_html__( 'Uhr', 'nabu-unofficial-content' )
+				esc_html( sprintf( __( '%s: Uhrzeit', 'nabu-unofficial-plugin' ), $field['label'] ) ),
+				esc_html__( 'Uhr', 'nabu-unofficial-plugin' )
 			);
 		} else {
 			printf(
@@ -307,8 +307,8 @@ function nabu_event_columns( $columns ) {
 	foreach ( $columns as $key => $label ) {
 		$result[ $key ] = $label;
 		if ( 'title' === $key ) {
-			$result['nabu_event_start']    = __( 'Beginn', 'nabu-unofficial-content' );
-			$result['nabu_event_location'] = __( 'Ort', 'nabu-unofficial-content' );
+			$result['nabu_event_start']    = __( 'Beginn', 'nabu-unofficial-plugin' );
+			$result['nabu_event_location'] = __( 'Ort', 'nabu-unofficial-plugin' );
 		}
 	}
 	return $result;
@@ -327,7 +327,7 @@ function nabu_event_column_content( $column, $post_id ) {
 		$all_day = '1' === (string) get_post_meta( $post_id, '_nabu_event_all_day', true );
 		echo $start
 			? esc_html( wp_date( $all_day ? 'j. M Y' : 'j. M Y, H:i', nabu_event_timestamp( $start ) ) )
-			: '<strong style="color:#b32d2e">' . esc_html__( 'Beginn fehlt', 'nabu-unofficial-content' ) . '</strong>';
+			: '<strong style="color:#b32d2e">' . esc_html__( 'Beginn fehlt', 'nabu-unofficial-plugin' ) . '</strong>';
 	}
 	if ( 'nabu_event_location' === $column ) {
 		echo esc_html( (string) get_post_meta( $post_id, '_nabu_event_location', true ) ?: '—' );

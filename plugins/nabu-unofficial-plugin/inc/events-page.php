@@ -17,7 +17,7 @@
  *
  * Its own address redirects to the archive.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -55,7 +55,7 @@ function nabu_events_page_register_setting() {
 
 	add_settings_field(
 		'nabu_page_for_events',
-		__( 'Terminseite', 'nabu-unofficial-content' ),
+		__( 'Terminseite', 'nabu-unofficial-plugin' ),
 		'nabu_events_page_render_field',
 		'reading',
 		'default',
@@ -73,11 +73,11 @@ function nabu_events_page_render_field() {
 			'name'              => 'nabu_page_for_events',
 			'id'                => 'nabu_page_for_events',
 			'selected'          => (int) get_option( 'nabu_page_for_events', 0 ),
-			'show_option_none'  => __( '— Auswählen —', 'nabu-unofficial-content' ),
+			'show_option_none'  => __( '— Auswählen —', 'nabu-unofficial-plugin' ),
 			'option_none_value' => '0',
 		)
 	);
-	echo '<p class="description">' . esc_html__( 'Die Seite steht für die Terminübersicht, wie die Beitragsseite für „Aktuelles“: Im Menü und im Seitenbaum führt sie zu den Terminen, ihr Titel und Text stehen über der Terminliste.', 'nabu-unofficial-content' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Die Seite steht für die Terminübersicht, wie die Beitragsseite für „Aktuelles“: Im Menü und im Seitenbaum führt sie zu den Terminen, ihr Titel und Text stehen über der Terminliste.', 'nabu-unofficial-plugin' ) . '</p>';
 }
 
 /**
@@ -125,7 +125,7 @@ add_action( 'template_redirect', 'nabu_events_page_redirect' );
  */
 function nabu_events_page_state( $states, $post ) {
 	if ( (int) $post->ID === nabu_events_page_id() ) {
-		$states['nabu_page_for_events'] = __( 'Terminseite', 'nabu-unofficial-content' );
+		$states['nabu_page_for_events'] = __( 'Terminseite', 'nabu-unofficial-plugin' );
 	}
 
 	return $states;

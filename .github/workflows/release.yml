@@ -22,17 +22,17 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME#v}"
           theme=$(sed -n 's/^Version: *//p' themes/nabu-unofficial/style.css)
-          plugin=$(sed -n 's/^ \* Version: *//p' plugins/nabu-unofficial-content/nabu-unofficial-content.php)
+          plugin=$(sed -n 's/^ \* Version: *//p' plugins/nabu-unofficial-plugin/nabu-unofficial-plugin.php)
           echo "tag $version, theme $theme, plugin $plugin"
           [ "$theme" = "$version" ] && [ "$plugin" = "$version" ]
 
       # One folder per ZIP, named as WordPress expects it in wp-content.
       - name: Build ZIP files
         run: |
-          git archive --format=zip --prefix=nabu-unofficial/ -o nabu-unofficial.zip HEAD:themes/nabu-unofficial
-          git archive --format=zip --prefix=nabu-unofficial-content/ -o nabu-unofficial-content.zip HEAD:plugins/nabu-unofficial-content
-          unzip -l nabu-unofficial.zip | tail -1
-          unzip -l nabu-unofficial-content.zip | tail -1
+          git archive --format=zip --prefix=nabu-unofficial/ -o nabu-unofficial-theme.zip HEAD:themes/nabu-unofficial
+          git archive --format=zip --prefix=nabu-unofficial-plugin/ -o nabu-unofficial-plugin.zip HEAD:plugins/nabu-unofficial-plugin
+          unzip -l nabu-unofficial-theme.zip | tail -1
+          unzip -l nabu-unofficial-plugin.zip | tail -1
 
       - name: Describe the update
         run: |
@@ -47,5 +47,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
-          gh release create "$GITHUB_REF_NAME" nabu-unofficial.zip nabu-unofficial-content.zip update.json \
+          gh release create "$GITHUB_REF_NAME" nabu-unofficial-theme.zip nabu-unofficial-plugin.zip update.json \
             --title "NABU Unofficial ${GITHUB_REF_NAME#v}" --notes-from-tag --verify-tag

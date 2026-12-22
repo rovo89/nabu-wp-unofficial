@@ -11,7 +11,7 @@ wie `/termine/` und die Dokumentation für Nutzer*innen.
 | Pfad | Inhalt |
 |---|---|
 | `themes/nabu-unofficial/` | Das Theme: `theme.json`, Templates und Template-Teile, Vorlagen (Patterns), Stylesheet, zwei kleine Skripte und die eigenen Blöcke (`inc/`). |
-| `plugins/nabu-unofficial-content/` | Das Plugin: Inhaltstyp Termin (`nabu_event`) mit Berichten, Zusatzfelder, Gruppendaten, Verbandsmeldungen und das Seitengerüst. Getrennt vom Theme, damit die Inhalte einen Theme-Wechsel überleben. |
+| `plugins/nabu-unofficial-plugin/` | Das Plugin: Inhaltstyp Termin (`nabu_event`) mit Berichten, Zusatzfelder, Gruppendaten, Verbandsmeldungen und das Seitengerüst. Getrennt vom Theme, damit die Inhalte einen Theme-Wechsel überleben. |
 | `scripts/setup.sh`, `teardown.sh` | Lokale Testinstanz aufsetzen und entfernen. |
 | `scripts/scaffold.php`, `demo-content.php` | Seitengerüst von der Kommandozeile; Testinhalte für die lokale Instanz. |
 | `scripts/export-content.php`, `import-content.php` | Von Hand angelegte Inhalte samt Bildern zwischen Instanzen übertragen. |
@@ -71,7 +71,7 @@ Platzhalter stehen.
 ## Release
 
 1. `Version` in `themes/nabu-unofficial/style.css` und in
-   `plugins/nabu-unofficial-content/nabu-unofficial-content.php` auf dieselbe
+   `plugins/nabu-unofficial-plugin/nabu-unofficial-plugin.php` auf dieselbe
    neue Nummer setzen und committen.
 2. Einen Tag mit Beschreibung setzen und pushen. Die Beschreibung wird zum
    Text des Releases, den auch die Gruppen lesen: auf Deutsch und ohne

@@ -9,7 +9,7 @@
  * move to another year or a new name leads to the current one. (Not to be
  * confused with the event's postal address, _nabu_event_address.)
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

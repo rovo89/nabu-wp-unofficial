@@ -89,17 +89,23 @@ swap() {
 	echo "    \$(basename "\$dest") updated"
 }
 swap "\$repo/themes/nabu-unofficial"              "\$docroot/wp-content/themes/nabu-unofficial"
-swap "\$repo/plugins/nabu-unofficial-content"     "\$docroot/wp-content/plugins/nabu-unofficial-content"
+swap "\$repo/plugins/nabu-unofficial-plugin"     "\$docroot/wp-content/plugins/nabu-unofficial-plugin"
 
 # 3. Make sure both are active, then clear caches.
 cd "\$docroot"
 \$wp theme is-active nabu-unofficial >/dev/null 2>&1 || \$wp theme activate nabu-unofficial
-\$wp plugin is-active nabu-unofficial-content >/dev/null 2>&1 || \$wp plugin activate nabu-unofficial-content
+\$wp plugin is-active nabu-unofficial-plugin >/dev/null 2>&1 || \$wp plugin activate nabu-unofficial-plugin
+# Up to 1.1.0 the plugin was called nabu-unofficial-content; activating the
+# new one switched it off.
+if [ -d "\$docroot/wp-content/plugins/nabu-unofficial-content" ] && ! \$wp plugin is-active nabu-unofficial-content >/dev/null 2>&1; then
+	rm -rf "\$docroot/wp-content/plugins/nabu-unofficial-content"
+	echo "    old plugin nabu-unofficial-content removed"
+fi
 \$wp rewrite flush --hard --quiet
 \$wp cache flush --quiet 2>/dev/null || true
 
 printf '%s  %s  %s\n' "\$(date -u +%FT%TZ)" '$commit' '$ref' >> '${repo_dir%/*}/nabu-deployed.log'
-echo "    theme \$(\$wp theme get nabu-unofficial --field=version), plugin \$(\$wp plugin get nabu-unofficial-content --field=version)"
+echo "    theme \$(\$wp theme get nabu-unofficial --field=version), plugin \$(\$wp plugin get nabu-unofficial-plugin --field=version)"
 REMOTE
 )
 

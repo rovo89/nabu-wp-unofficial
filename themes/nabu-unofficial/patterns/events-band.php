@@ -3,7 +3,7 @@
  * Title: Termine auf Sandband
  * Slug: nabu-unofficial/events-band
  * Categories: nabu
- * Description: Die nächsten Termine der Gruppe auf sandfarbenem Band. Braucht das Plugin „NABU Unofficial: Inhalte“.
+ * Description: Die nächsten Termine der Gruppe auf sandfarbenem Band. Braucht das Plugin „NABU Unofficial“.
  * Keywords: termine, veranstaltungen, kalender
  * Viewport width: 1400
  *

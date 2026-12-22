@@ -10,7 +10,7 @@
  * exposed as the block bindings source `nabu/group`, so the footer, the
  * contact block and the legal pages show one value instead of three copies.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -53,34 +53,34 @@ function nabu_group_state_associations() {
  */
 function nabu_group_fields() {
 	return array(
-		'name'                    => array( 'section' => 'group', 'label' => __( 'Name der Gruppe', 'nabu-unofficial-content' ), 'type' => 'text', 'help' => __( 'Zum Beispiel „NABU Musterstadt“. Leer: der Titel der Website.', 'nabu-unofficial-content' ) ),
-		'legal_name'              => array( 'section' => 'group', 'label' => __( 'Offizielle Bezeichnung', 'nabu-unofficial-content' ), 'type' => 'text', 'help' => __( 'Für das Impressum, etwa „Naturschutzbund Deutschland e. V., Ortsgruppe Musterstadt“. Leer: der Name der Gruppe.', 'nabu-unofficial-content' ) ),
-		'state_association'       => array( 'section' => 'group', 'label' => __( 'Landesverband', 'nabu-unofficial-content' ), 'type' => 'select' ),
-		'state_association_short' => array( 'section' => 'group', 'label' => __( 'Landesverband, kurz', 'nabu-unofficial-content' ), 'type' => 'text', 'help' => __( 'Für die kleine Navigation oben, etwa „NABU BW“. Leer: die Kurzform des Verbands, wenn er eine hat, sonst der volle Name.', 'nabu-unofficial-content' ) ),
-		'representative'          => array( 'section' => 'group', 'label' => __( 'Vertreten durch', 'nabu-unofficial-content' ), 'type' => 'text', 'help' => __( 'Der vertretungsberechtigte Vorstand, für das Impressum.', 'nabu-unofficial-content' ) ),
-		'member_number'           => array( 'section' => 'group', 'label' => __( 'VW-Nummer', 'nabu-unofficial-content' ), 'type' => 'member_number', 'help' => __( 'Die Werbernummer der Gruppe, zugleich ihre Gruppennummer beim NABU, etwa „12345“. Die Adresse /mitglied-werden/ führt dann auf das Beitrittsformular des NABU für die Gruppe, und neue Mitglieder werden ihr zugeordnet. Leer: das allgemeine Formular.', 'nabu-unofficial-content' ) ),
-		'meeting'                 => array( 'section' => 'group', 'label' => __( 'Treffen', 'nabu-unofficial-content' ), 'type' => 'textarea', 'help' => __( 'Zum Beispiel „Jeden ersten Donnerstag um 19:30 Uhr im Nebenzimmer des Gasthauses“.', 'nabu-unofficial-content' ) ),
+		'name'                    => array( 'section' => 'group', 'label' => __( 'Name der Gruppe', 'nabu-unofficial-plugin' ), 'type' => 'text', 'help' => __( 'Zum Beispiel „NABU Musterstadt“. Leer: der Titel der Website.', 'nabu-unofficial-plugin' ) ),
+		'legal_name'              => array( 'section' => 'group', 'label' => __( 'Offizielle Bezeichnung', 'nabu-unofficial-plugin' ), 'type' => 'text', 'help' => __( 'Für das Impressum, etwa „Naturschutzbund Deutschland e. V., Ortsgruppe Musterstadt“. Leer: der Name der Gruppe.', 'nabu-unofficial-plugin' ) ),
+		'state_association'       => array( 'section' => 'group', 'label' => __( 'Landesverband', 'nabu-unofficial-plugin' ), 'type' => 'select' ),
+		'state_association_short' => array( 'section' => 'group', 'label' => __( 'Landesverband, kurz', 'nabu-unofficial-plugin' ), 'type' => 'text', 'help' => __( 'Für die kleine Navigation oben, etwa „NABU BW“. Leer: die Kurzform des Verbands, wenn er eine hat, sonst der volle Name.', 'nabu-unofficial-plugin' ) ),
+		'representative'          => array( 'section' => 'group', 'label' => __( 'Vertreten durch', 'nabu-unofficial-plugin' ), 'type' => 'text', 'help' => __( 'Der vertretungsberechtigte Vorstand, für das Impressum.', 'nabu-unofficial-plugin' ) ),
+		'member_number'           => array( 'section' => 'group', 'label' => __( 'VW-Nummer', 'nabu-unofficial-plugin' ), 'type' => 'member_number', 'help' => __( 'Die Werbernummer der Gruppe, zugleich ihre Gruppennummer beim NABU, etwa „12345“. Die Adresse /mitglied-werden/ führt dann auf das Beitrittsformular des NABU für die Gruppe, und neue Mitglieder werden ihr zugeordnet. Leer: das allgemeine Formular.', 'nabu-unofficial-plugin' ) ),
+		'meeting'                 => array( 'section' => 'group', 'label' => __( 'Treffen', 'nabu-unofficial-plugin' ), 'type' => 'textarea', 'help' => __( 'Zum Beispiel „Jeden ersten Donnerstag um 19:30 Uhr im Nebenzimmer des Gasthauses“.', 'nabu-unofficial-plugin' ) ),
 
-		'street'                  => array( 'section' => 'contact', 'label' => __( 'Straße und Hausnummer', 'nabu-unofficial-content' ), 'type' => 'text' ),
-		'postal_code'             => array( 'section' => 'contact', 'label' => __( 'Postleitzahl', 'nabu-unofficial-content' ), 'type' => 'text' ),
-		'city'                    => array( 'section' => 'contact', 'label' => __( 'Ort', 'nabu-unofficial-content' ), 'type' => 'text' ),
-		'phone'                   => array( 'section' => 'contact', 'label' => __( 'Telefon', 'nabu-unofficial-content' ), 'type' => 'text', 'help' => __( 'So, wie die Nummer angezeigt werden soll, etwa „01234 567890“.', 'nabu-unofficial-content' ) ),
-		'email'                   => array( 'section' => 'contact', 'label' => __( 'E-Mail', 'nabu-unofficial-content' ), 'type' => 'email' ),
+		'street'                  => array( 'section' => 'contact', 'label' => __( 'Straße und Hausnummer', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
+		'postal_code'             => array( 'section' => 'contact', 'label' => __( 'Postleitzahl', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
+		'city'                    => array( 'section' => 'contact', 'label' => __( 'Ort', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
+		'phone'                   => array( 'section' => 'contact', 'label' => __( 'Telefon', 'nabu-unofficial-plugin' ), 'type' => 'text', 'help' => __( 'So, wie die Nummer angezeigt werden soll, etwa „01234 567890“.', 'nabu-unofficial-plugin' ) ),
+		'email'                   => array( 'section' => 'contact', 'label' => __( 'E-Mail', 'nabu-unofficial-plugin' ), 'type' => 'email' ),
 
-		'register_court'          => array( 'section' => 'legal', 'label' => __( 'Registergericht', 'nabu-unofficial-content' ), 'type' => 'text', 'help' => __( 'Nur bei eingetragenem Verein, etwa „Amtsgericht Musterstadt“.', 'nabu-unofficial-content' ) ),
-		'register_number'         => array( 'section' => 'legal', 'label' => __( 'Registernummer', 'nabu-unofficial-content' ), 'type' => 'text' ),
+		'register_court'          => array( 'section' => 'legal', 'label' => __( 'Registergericht', 'nabu-unofficial-plugin' ), 'type' => 'text', 'help' => __( 'Nur bei eingetragenem Verein, etwa „Amtsgericht Musterstadt“.', 'nabu-unofficial-plugin' ) ),
+		'register_number'         => array( 'section' => 'legal', 'label' => __( 'Registernummer', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
 
-		'account_holder'          => array( 'section' => 'donations', 'label' => __( 'Kontoinhaber', 'nabu-unofficial-content' ), 'type' => 'text' ),
-		'iban'                    => array( 'section' => 'donations', 'label' => __( 'IBAN', 'nabu-unofficial-content' ), 'type' => 'text' ),
-		'bic'                     => array( 'section' => 'donations', 'label' => __( 'BIC', 'nabu-unofficial-content' ), 'type' => 'text' ),
-		'bank'                    => array( 'section' => 'donations', 'label' => __( 'Bank', 'nabu-unofficial-content' ), 'type' => 'text' ),
+		'account_holder'          => array( 'section' => 'donations', 'label' => __( 'Kontoinhaber', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
+		'iban'                    => array( 'section' => 'donations', 'label' => __( 'IBAN', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
+		'bic'                     => array( 'section' => 'donations', 'label' => __( 'BIC', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
+		'bank'                    => array( 'section' => 'donations', 'label' => __( 'Bank', 'nabu-unofficial-plugin' ), 'type' => 'text' ),
 
-		'mastodon_url'            => array( 'section' => 'social', 'label' => __( 'Mastodon', 'nabu-unofficial-content' ), 'type' => 'url' ),
-		'instagram_url'           => array( 'section' => 'social', 'label' => __( 'Instagram', 'nabu-unofficial-content' ), 'type' => 'url' ),
-		'facebook_url'            => array( 'section' => 'social', 'label' => __( 'Facebook', 'nabu-unofficial-content' ), 'type' => 'url' ),
-		'youtube_url'             => array( 'section' => 'social', 'label' => __( 'YouTube', 'nabu-unofficial-content' ), 'type' => 'url' ),
+		'mastodon_url'            => array( 'section' => 'social', 'label' => __( 'Mastodon', 'nabu-unofficial-plugin' ), 'type' => 'url' ),
+		'instagram_url'           => array( 'section' => 'social', 'label' => __( 'Instagram', 'nabu-unofficial-plugin' ), 'type' => 'url' ),
+		'facebook_url'            => array( 'section' => 'social', 'label' => __( 'Facebook', 'nabu-unofficial-plugin' ), 'type' => 'url' ),
+		'youtube_url'             => array( 'section' => 'social', 'label' => __( 'YouTube', 'nabu-unofficial-plugin' ), 'type' => 'url' ),
 
-		'events_slug'             => array( 'section' => 'urls', 'label' => __( 'Adresse der Terminübersicht', 'nabu-unofficial-content' ), 'type' => 'slug', 'default' => 'termine', 'help' => __( 'Der Teil der Adresse nach der Domain, etwa „termine“ für /termine/.', 'nabu-unofficial-content' ) ),
+		'events_slug'             => array( 'section' => 'urls', 'label' => __( 'Adresse der Terminübersicht', 'nabu-unofficial-plugin' ), 'type' => 'slug', 'default' => 'termine', 'help' => __( 'Der Teil der Adresse nach der Domain, etwa „termine“ für /termine/.', 'nabu-unofficial-plugin' ) ),
 	);
 }
 
@@ -91,12 +91,12 @@ function nabu_group_fields() {
  */
 function nabu_group_sections() {
 	return array(
-		'group'     => __( 'Gruppe', 'nabu-unofficial-content' ),
-		'contact'   => __( 'Anschrift und Kontakt', 'nabu-unofficial-content' ),
-		'legal'     => __( 'Vereinsregister', 'nabu-unofficial-content' ),
-		'donations' => __( 'Spendenkonto', 'nabu-unofficial-content' ),
-		'social'    => __( 'Soziale Netzwerke', 'nabu-unofficial-content' ),
-		'urls'      => __( 'Adressen', 'nabu-unofficial-content' ),
+		'group'     => __( 'Gruppe', 'nabu-unofficial-plugin' ),
+		'contact'   => __( 'Anschrift und Kontakt', 'nabu-unofficial-plugin' ),
+		'legal'     => __( 'Vereinsregister', 'nabu-unofficial-plugin' ),
+		'donations' => __( 'Spendenkonto', 'nabu-unofficial-plugin' ),
+		'social'    => __( 'Soziale Netzwerke', 'nabu-unofficial-plugin' ),
+		'urls'      => __( 'Adressen', 'nabu-unofficial-plugin' ),
 	);
 }
 
@@ -240,7 +240,7 @@ function nabu_group_render_field( $args ) {
 
 	if ( 'select' === $field['type'] ) {
 		echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
-		echo '<option value="">' . esc_html__( '— bitte wählen —', 'nabu-unofficial-content' ) . '</option>';
+		echo '<option value="">' . esc_html__( '— bitte wählen —', 'nabu-unofficial-plugin' ) . '</option>';
 		foreach ( nabu_group_state_associations() as $code => $association ) {
 			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $code ), selected( $value, $code, false ), esc_html( $association['name'] ) );
 		}
@@ -268,8 +268,8 @@ function nabu_group_render_field( $args ) {
  */
 function nabu_group_admin_menu() {
 	add_options_page(
-		__( 'NABU Gruppe', 'nabu-unofficial-content' ),
-		__( 'NABU Gruppe', 'nabu-unofficial-content' ),
+		__( 'NABU Gruppe', 'nabu-unofficial-plugin' ),
+		__( 'NABU Gruppe', 'nabu-unofficial-plugin' ),
 		'manage_options',
 		'nabu_group',
 		'nabu_group_render_page'
@@ -284,8 +284,8 @@ function nabu_group_render_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	echo '<div class="wrap"><h1>' . esc_html__( 'NABU Gruppe', 'nabu-unofficial-content' ) . '</h1>';
-	echo '<p>' . esc_html__( 'Diese Angaben stehen im Kopf- und Fußbereich, im Kontaktblock und auf den Rechtsseiten – einmal gepflegt, überall gleich.', 'nabu-unofficial-content' ) . '</p>';
+	echo '<div class="wrap"><h1>' . esc_html__( 'NABU Gruppe', 'nabu-unofficial-plugin' ) . '</h1>';
+	echo '<p>' . esc_html__( 'Diese Angaben stehen im Kopf- und Fußbereich, im Kontaktblock und auf den Rechtsseiten – einmal gepflegt, überall gleich.', 'nabu-unofficial-plugin' ) . '</p>';
 	echo '<form action="options.php" method="post">';
 	settings_fields( 'nabu_group' );
 	do_settings_sections( 'nabu_group' );
@@ -346,11 +346,11 @@ function nabu_group_value( $key ) {
 			$phone    = nabu_group_get( 'phone' );
 			$email    = nabu_group_get( 'email' );
 			if ( $phone ) {
-				$lines[] = ( $labelled ? esc_html__( 'Telefon:', 'nabu-unofficial-content' ) . ' ' : '' )
+				$lines[] = ( $labelled ? esc_html__( 'Telefon:', 'nabu-unofficial-plugin' ) . ' ' : '' )
 					. '<a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a>';
 			}
 			if ( $email ) {
-				$lines[] = ( $labelled ? esc_html__( 'E-Mail:', 'nabu-unofficial-content' ) . ' ' : '' )
+				$lines[] = ( $labelled ? esc_html__( 'E-Mail:', 'nabu-unofficial-plugin' ) . ' ' : '' )
 					. '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
 			}
 			return implode( '<br>', $lines );
@@ -373,22 +373,22 @@ function nabu_group_value( $key ) {
 			$register = array_filter(
 				array(
 					/* translators: %s: register court. */
-					nabu_group_get( 'register_court' ) ? sprintf( __( 'Registergericht: %s', 'nabu-unofficial-content' ), nabu_group_get( 'register_court' ) ) : '',
+					nabu_group_get( 'register_court' ) ? sprintf( __( 'Registergericht: %s', 'nabu-unofficial-plugin' ), nabu_group_get( 'register_court' ) ) : '',
 					/* translators: %s: register number. */
-					nabu_group_get( 'register_number' ) ? sprintf( __( 'Registernummer: %s', 'nabu-unofficial-content' ), nabu_group_get( 'register_number' ) ) : '',
+					nabu_group_get( 'register_number' ) ? sprintf( __( 'Registernummer: %s', 'nabu-unofficial-plugin' ), nabu_group_get( 'register_number' ) ) : '',
 				)
 			);
 			$form     = $register
 				/* translators: %s: register court and number. */
-				? sprintf( __( 'Die Gruppe ist ein eingetragener Verein (%s).', 'nabu-unofficial-content' ), implode( ', ', $register ) )
-				: __( 'Die Gruppe ist ein nicht im Vereinsregister eingetragener Verein.', 'nabu-unofficial-content' );
+				? sprintf( __( 'Die Gruppe ist ein eingetragener Verein (%s).', 'nabu-unofficial-plugin' ), implode( ', ', $register ) )
+				: __( 'Die Gruppe ist ein nicht im Vereinsregister eingetragener Verein.', 'nabu-unofficial-plugin' );
 			$membership = $association
 				? sprintf(
 					/* translators: %s: link to the state association. */
-					esc_html__( 'Sie ist eine örtliche Gruppe des NABU (Naturschutzbund Deutschland) e. V. und gehört zum Landesverband %s.', 'nabu-unofficial-content' ),
+					esc_html__( 'Sie ist eine örtliche Gruppe des NABU (Naturschutzbund Deutschland) e. V. und gehört zum Landesverband %s.', 'nabu-unofficial-plugin' ),
 					'<a href="' . esc_url( $association['url'] ) . '" rel="noopener">' . esc_html( $association['name'] ) . '</a>'
 				)
-				: esc_html__( 'Sie ist eine örtliche Gruppe des NABU (Naturschutzbund Deutschland) e. V.', 'nabu-unofficial-content' );
+				: esc_html__( 'Sie ist eine örtliche Gruppe des NABU (Naturschutzbund Deutschland) e. V.', 'nabu-unofficial-plugin' );
 			return esc_html( $form ) . ' ' . $membership;
 
 		case 'bank_account':
@@ -404,7 +404,7 @@ function nabu_group_value( $key ) {
 
 		case 'meeting_line':
 			$meeting = nabu_group_get( 'meeting' );
-			return '' === $meeting ? '' : '<strong>' . esc_html__( 'Regelmäßig:', 'nabu-unofficial-content' ) . '</strong> ' . esc_html( $meeting );
+			return '' === $meeting ? '' : '<strong>' . esc_html__( 'Regelmäßig:', 'nabu-unofficial-plugin' ) . '</strong> ' . esc_html( $meeting );
 
 		case 'events_url':
 			return esc_url( home_url( '/' . nabu_group_get( 'events_slug' ) . '/' ) );
@@ -501,7 +501,7 @@ function nabu_group_admin_notice() {
 		wp_kses(
 			sprintf(
 				/* translators: 1: list of missing fields, 2: URL of the settings page. */
-				__( 'Diese Angaben der Gruppe fehlen noch: <strong>%1$s</strong>. Ohne sie bleiben Fußbereich, Kontaktseite und Impressum unvollständig – ein Impressum ohne Anschrift genügt § 5 DDG nicht. <a href="%2$s">Jetzt eintragen</a>.', 'nabu-unofficial-content' ),
+				__( 'Diese Angaben der Gruppe fehlen noch: <strong>%1$s</strong>. Ohne sie bleiben Fußbereich, Kontaktseite und Impressum unvollständig – ein Impressum ohne Anschrift genügt § 5 DDG nicht. <a href="%2$s">Jetzt eintragen</a>.', 'nabu-unofficial-plugin' ),
 				esc_html( implode( ', ', $missing ) ),
 				esc_url( admin_url( 'options-general.php?page=nabu_group' ) )
 			),
@@ -528,7 +528,7 @@ function nabu_group_register_bindings() {
 	register_block_bindings_source(
 		'nabu/group',
 		array(
-			'label'              => __( 'NABU Gruppe', 'nabu-unofficial-content' ),
+			'label'              => __( 'NABU Gruppe', 'nabu-unofficial-plugin' ),
 			'get_value_callback' => static function ( array $args ) {
 				$key = isset( $args['key'] ) ? (string) $args['key'] : '';
 				return '' === $key ? null : nabu_group_value( $key );

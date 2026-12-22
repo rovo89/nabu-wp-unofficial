@@ -45,12 +45,12 @@ Ihre Seiten und Beiträge bleiben erhalten, das Aussehen ändert sich komplett.
 1. Laden Sie auf der
    [Download-Seite](https://github.com/rovo89/nabu-wp-unofficial/releases/latest)
    unter „Assets“ diese beiden Dateien herunter und entpacken Sie sie nicht:
-   - `nabu-unofficial.zip` (das Theme)
-   - `nabu-unofficial-content.zip` (das Plugin)
+   - `nabu-unofficial-theme.zip` (das Theme)
+   - `nabu-unofficial-plugin.zip` (das Plugin)
 2. **Theme installieren:** *Design → Themes → Theme hinzufügen → Theme
-   hochladen*, `nabu-unofficial.zip` auswählen, installieren und aktivieren.
+   hochladen*, `nabu-unofficial-theme.zip` auswählen, installieren und aktivieren.
 3. **Plugin installieren:** *Plugins → Plugin hinzufügen → Plugin hochladen*,
-   `nabu-unofficial-content.zip` auswählen, installieren und aktivieren.
+   `nabu-unofficial-plugin.zip` auswählen, installieren und aktivieren.
 4. **Seiten anlegen:** Oben im Backend erscheint jetzt ein Hinweis. Klicken
    Sie dort auf **Seitengerüst anlegen**. Seiten, die es schon gibt, werden
    dabei nicht verändert.
@@ -96,7 +96,8 @@ beim Aktualisieren erhalten.
 Am bequemsten ist es, wenn WordPress das selbst übernimmt. Schalten Sie dafür
 einmal **Automatische Aktualisierungen aktivieren** ein:
 
-- für das Plugin unter *Plugins* in der Zeile „NABU Unofficial: Inhalte“
+- für das Plugin unter *Plugins* in der Zeile „NABU
+  Unofficial“
 - für das Theme unter *Design → Themes*, nach einem Klick auf „NABU
   Unofficial“
 

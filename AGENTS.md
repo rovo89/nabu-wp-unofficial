@@ -1,7 +1,7 @@
 # Notes for coding agents
 
 WordPress block theme (`themes/nabu-unofficial/`) and companion plugin
-(`plugins/nabu-unofficial-content/`) for local NABU groups. No build step.
+(`plugins/nabu-unofficial-plugin/`) for local NABU groups. No build step.
 
 **Setting up a website for a group, not changing the code?** Follow the
 installation in `README.md` (or `docs/server.md` with SSH). No checkout-based

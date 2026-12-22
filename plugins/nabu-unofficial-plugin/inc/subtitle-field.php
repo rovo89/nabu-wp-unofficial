@@ -4,7 +4,7 @@
  * featured image. A classic meta box, like the event details: it works in
  * the block editor without custom JavaScript.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -37,7 +37,7 @@ add_action( 'init', 'nabu_subtitle_register_meta' );
 function nabu_subtitle_meta_box() {
 	add_meta_box(
 		'nabu-subtitle',
-		__( 'Unterüberschrift', 'nabu-unofficial-content' ),
+		__( 'Unterüberschrift', 'nabu-unofficial-plugin' ),
 		'nabu_subtitle_meta_box_render',
 		'post',
 		'side',
@@ -63,7 +63,7 @@ function nabu_subtitle_meta_box_render( $post ) {
 	);
 	printf(
 		'<p class="description">%s</p>',
-		esc_html__( 'Erscheint zwischen Titel und Beitragsbild. Leer lassen, wenn der Titel reicht.', 'nabu-unofficial-content' )
+		esc_html__( 'Erscheint zwischen Titel und Beitragsbild. Leer lassen, wenn der Titel reicht.', 'nabu-unofficial-plugin' )
 	);
 }
 

@@ -12,7 +12,7 @@
  * ("termine" by default); single events add their year to it
  * (inc/event-permalinks.php).
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,24 +22,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Register the event post type.
  */
-function nabu_content_register_post_types() {
+function nabu_plugin_register_post_types() {
 	$slug = nabu_group_get( 'events_slug' );
 
 	register_post_type(
 		'nabu_event',
 		array(
 			'labels'        => array(
-				'name'               => __( 'Termine', 'nabu-unofficial-content' ),
-				'singular_name'      => __( 'Termin', 'nabu-unofficial-content' ),
-				'add_new'            => __( 'Neuen Termin anlegen', 'nabu-unofficial-content' ),
-				'add_new_item'       => __( 'Neuen Termin anlegen', 'nabu-unofficial-content' ),
-				'edit_item'          => __( 'Termin bearbeiten', 'nabu-unofficial-content' ),
-				'search_items'       => __( 'Termine durchsuchen', 'nabu-unofficial-content' ),
-				'not_found'          => __( 'Keine Termine gefunden.', 'nabu-unofficial-content' ),
-				'not_found_in_trash' => __( 'Keine Termine im Papierkorb.', 'nabu-unofficial-content' ),
-				'all_items'          => __( 'Alle Termine', 'nabu-unofficial-content' ),
+				'name'               => __( 'Termine', 'nabu-unofficial-plugin' ),
+				'singular_name'      => __( 'Termin', 'nabu-unofficial-plugin' ),
+				'add_new'            => __( 'Neuen Termin anlegen', 'nabu-unofficial-plugin' ),
+				'add_new_item'       => __( 'Neuen Termin anlegen', 'nabu-unofficial-plugin' ),
+				'edit_item'          => __( 'Termin bearbeiten', 'nabu-unofficial-plugin' ),
+				'search_items'       => __( 'Termine durchsuchen', 'nabu-unofficial-plugin' ),
+				'not_found'          => __( 'Keine Termine gefunden.', 'nabu-unofficial-plugin' ),
+				'not_found_in_trash' => __( 'Keine Termine im Papierkorb.', 'nabu-unofficial-plugin' ),
+				'all_items'          => __( 'Alle Termine', 'nabu-unofficial-plugin' ),
 			),
-			'description'   => __( 'Exkursionen, Pflegeeinsätze und Treffen der Gruppe.', 'nabu-unofficial-content' ),
+			'description'   => __( 'Exkursionen, Pflegeeinsätze und Treffen der Gruppe.', 'nabu-unofficial-plugin' ),
 			'public'        => true,
 			'has_archive'   => $slug,
 			'rewrite'       => array(
@@ -54,4 +54,4 @@ function nabu_content_register_post_types() {
 		)
 	);
 }
-add_action( 'init', 'nabu_content_register_post_types' );
+add_action( 'init', 'nabu_plugin_register_post_types' );

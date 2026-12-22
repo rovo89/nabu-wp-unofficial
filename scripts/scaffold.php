@@ -14,7 +14,7 @@
  * group.example.json is written over Settings → NABU Gruppe, and site_title
  * and site_tagline over the site's title and tagline.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
@@ -22,7 +22,7 @@ if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 }
 
 if ( ! function_exists( 'nabu_scaffold_run' ) ) {
-	WP_CLI::error( 'Plugin "NABU Unofficial: Inhalte" is not active.' );
+	WP_CLI::error( 'Plugin "NABU Unofficial" is not active.' );
 }
 
 $nabu_group_file = '';

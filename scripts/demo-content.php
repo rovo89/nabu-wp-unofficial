@@ -16,7 +16,7 @@
  *
  * All of it is test material and must never be published.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {

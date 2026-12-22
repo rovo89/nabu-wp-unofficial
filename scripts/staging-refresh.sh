@@ -97,12 +97,15 @@ if [ -n "$language" ]; then
 	wp language plugin install --all "$language" --quiet || true
 fi
 for plugin in $(prod plugin list --status=active --field=name); do
-	[ "$plugin" = nabu-unofficial-content ] && continue
+	# Its own copy is mounted; up to 1.1.0 it was called ...-content.
+	case "$plugin" in nabu-unofficial-plugin | nabu-unofficial-content) continue ;; esac
 	if wp plugin is-installed "$plugin" || wp plugin install "$plugin" --quiet; then
 		wp plugin activate "$plugin" --quiet
 	else
 		echo "    $plugin is not on wordpress.org — copy it by hand." >&2
 	fi
 done
+
+wp plugin activate nabu-unofficial-plugin --quiet
 
 echo "Done. Staging is a copy of production as of now: $URL"

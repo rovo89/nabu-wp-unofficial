@@ -9,7 +9,7 @@
  * the content. Parents are resolved by slug, so parents must be part of the
  * export or already exist on the target.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {

@@ -1,23 +1,34 @@
 <?php
 /**
- * Plugin Name:       NABU Unofficial: Inhalte
+ * Plugin Name:       NABU Unofficial
  * Plugin URI:        https://github.com/rovo89/nabu-wp-unofficial
- * Description:       Inhaltstypen und Zusatzfelder für die Website einer NABU-Gruppe: Termine mit Berichten, Meldungen der NABU-Verbände, Bildnachweise, Einstellungen zum Beitragsbild, Unterüberschriften, die Beschreibung für Suchmaschinen und die Gruppendaten. Als Plugin und nicht im Theme, damit die Inhalte einen Theme-Wechsel überleben.
- * Version:           1.1.0
+ * Description:       Termine mit Berichten, Gruppendaten, Meldungen der NABU-Verbände, Bildnachweise und weitere Zusatzfelder für die Website einer NABU-Gruppe, dazu ein Seitengerüst auf Knopfdruck. Gehört zum Theme „NABU Unofficial“ und ist ein eigenes Plugin, damit die Inhalte einen Theme-Wechsel überleben.
+ * Version:           1.2.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Robert Vollmer
  * Author URI:        https://github.com/rovo89
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       nabu-unofficial-content
+ * Text Domain:       nabu-unofficial-plugin
  * Update URI:        https://github.com/rovo89/nabu-wp-unofficial
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+// Up to 1.1.0 the plugin was called nabu-unofficial-content, with the same
+// functions inside: both at once would be a fatal error. While the old copy is
+// loaded, this one only switches it off and takes over with the next request.
+// The content stays; the old copy can be deleted.
+if ( function_exists( 'nabu_content_activate' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	deactivate_plugins( 'nabu-unofficial-content/nabu-unofficial-content.php', true );
+	update_option( 'nabu_group_flush_rewrite', '1' );
+	return;
 }
 
 require_once __DIR__ . '/inc/group.php';
@@ -43,16 +54,16 @@ if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
  * this one: while the plugin is being activated, the theme's fallback of
  * nabu_group_get() may be in charge, which knows only the default address.
  */
-function nabu_content_activate() {
+function nabu_plugin_activate() {
 	update_option( 'nabu_group_flush_rewrite', '1' );
 }
-register_activation_hook( __FILE__, 'nabu_content_activate' );
+register_activation_hook( __FILE__, 'nabu_plugin_activate' );
 
 /**
  * Drop the rewrite rules of the events archive. The content stays.
  */
-function nabu_content_deactivate() {
+function nabu_plugin_deactivate() {
 	unregister_post_type( 'nabu_event' );
 	flush_rewrite_rules();
 }
-register_deactivation_hook( __FILE__, 'nabu_content_deactivate' );
+register_deactivation_hook( __FILE__, 'nabu_plugin_deactivate' );

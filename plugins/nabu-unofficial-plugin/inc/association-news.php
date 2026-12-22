@@ -15,7 +15,7 @@
  * The theme renders the cards (nabu/association-news); this file only
  * supplies the data, and the theme shows nothing without it.
  *
- * @package nabu-unofficial-content
+ * @package nabu-unofficial-plugin
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,7 +36,7 @@ const NABU_NEWS_TTL = 3 * HOUR_IN_SECONDS;
 function nabu_association_source( $source ) {
 	if ( 'federal' === $source ) {
 		return array(
-			'name' => __( 'NABU bundesweit', 'nabu-unofficial-content' ),
+			'name' => __( 'NABU bundesweit', 'nabu-unofficial-plugin' ),
 			'url'  => 'https://www.nabu.de/news/',
 			'feed' => 'https://www.nabu.de/rssfeed.php',
 		);
