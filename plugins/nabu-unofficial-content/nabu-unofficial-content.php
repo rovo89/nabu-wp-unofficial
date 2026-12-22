@@ -3,7 +3,7 @@
  * Plugin Name:       NABU Unofficial: Inhalte
  * Plugin URI:        https://github.com/rovo89/nabu-wp-unofficial
  * Description:       Inhaltstypen und Zusatzfelder für die Website einer NABU-Gruppe: Termine mit Berichten, Meldungen der NABU-Verbände, Bildnachweise, Einstellungen zum Beitragsbild, Unterüberschriften, die Beschreibung für Suchmaschinen und die Gruppendaten. Als Plugin und nicht im Theme, damit die Inhalte einen Theme-Wechsel überleben.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            Robert Vollmer
@@ -11,7 +11,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       nabu-unofficial-content
- * Update URI:        false
+ * Update URI:        https://github.com/rovo89/nabu-wp-unofficial
  *
  * @package nabu-unofficial-content
  */
@@ -31,6 +31,7 @@ require_once __DIR__ . '/inc/image-credit-field.php';
 require_once __DIR__ . '/inc/featured-image-fields.php';
 require_once __DIR__ . '/inc/subtitle-field.php';
 require_once __DIR__ . '/inc/meta-description.php';
+require_once __DIR__ . '/inc/updates.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require_once __DIR__ . '/inc/scaffold.php';

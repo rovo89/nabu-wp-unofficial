@@ -38,6 +38,7 @@ require_once __DIR__ . '/inc/card-images.php';
 require_once __DIR__ . '/inc/subtitle.php';
 require_once __DIR__ . '/inc/news.php';
 require_once __DIR__ . '/inc/group-blocks.php';
+require_once __DIR__ . '/inc/updates.php';
 
 /**
  * Theme supports beyond those of every block theme, editor styles, pattern

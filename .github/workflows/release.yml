@@ -1,0 +1,51 @@
+# For a tag v1.2.3: the theme and the plugin as ZIP files to upload under
+# Design → Themes and Plugins, attached to a GitHub release, with the
+# update.json that installed copies check for updates (inc/updates.php). The
+# message of the annotated tag becomes the release notes.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The version WordPress shows has to be the tag's.
+      - name: Check versions
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          theme=$(sed -n 's/^Version: *//p' themes/nabu-unofficial/style.css)
+          plugin=$(sed -n 's/^ \* Version: *//p' plugins/nabu-unofficial-content/nabu-unofficial-content.php)
+          echo "tag $version, theme $theme, plugin $plugin"
+          [ "$theme" = "$version" ] && [ "$plugin" = "$version" ]
+
+      # One folder per ZIP, named as WordPress expects it in wp-content.
+      - name: Build ZIP files
+        run: |
+          git archive --format=zip --prefix=nabu-unofficial/ -o nabu-unofficial.zip HEAD:themes/nabu-unofficial
+          git archive --format=zip --prefix=nabu-unofficial-content/ -o nabu-unofficial-content.zip HEAD:plugins/nabu-unofficial-content
+          unzip -l nabu-unofficial.zip | tail -1
+          unzip -l nabu-unofficial-content.zip | tail -1
+
+      - name: Describe the update
+        run: |
+          header() { sed -n "s/^$1: *//p" themes/nabu-unofficial/style.css; }
+          jq -n --arg version "$(header Version)" --arg requires "$(header 'Requires at least')" \
+            --arg tested "$(header 'Tested up to')" --arg requires_php "$(header 'Requires PHP')" \
+            '$ARGS.named' | tee update.json
+
+      # The checkout may leave a bare tag without its message.
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          gh release create "$GITHUB_REF_NAME" nabu-unofficial.zip nabu-unofficial-content.zip update.json \
+            --title "NABU Unofficial ${GITHUB_REF_NAME#v}" --notes-from-tag --verify-tag
